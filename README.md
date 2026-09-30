@@ -1,18 +1,18 @@
-# Mobile Embedded System Protocol
+# Протокол мобильной и встраиваемой системы
 
-Versioned contract shared by the Android application and embedded implementation of the distributed telemetry system.
+Версионируемый контракт, общий для Android-приложения и встраиваемой части распределённой телеметрической системы.
 
-The repository contains the wire-format specification, MQTT topic rules and conformance vectors. It deliberately does not contain a Java- or C-specific client library: each platform keeps its native implementation and proves compatibility against the same vectors.
+Репозиторий содержит спецификацию формата сообщений, правила формирования MQTT-топиков и тестовые векторы для проверки совместимости. Отдельных клиентских библиотек для Java или C здесь нет: каждая платформа использует собственную реализацию и проверяет её по одним и тем же векторам.
 
-## Version 1
+## Версия 1
 
-- Binary payload: 54 bytes, little-endian.
-- Message types: `TELEMETRY` and `COMMAND`.
-- MQTT transport: QoS 0 for telemetry and QoS 1 for commands.
-- Duplicate identity: `deviceSerial + sequence`.
+- Двоичное сообщение: 54 байта, порядок байтов — от младшего к старшему (little-endian).
+- Типы сообщений: `TELEMETRY` и `COMMAND`.
+- Передача по MQTT: QoS 0 для телеметрии и QoS 1 для команд.
+- Ключ дедупликации: `deviceSerial + sequence`.
 
-Read [the v1 specification](spec/lmash-v1.md) before changing a serializer, parser or MQTT topic builder. Every protocol change must add or update a vector in `vectors/` and be adopted by both Android and embedded implementations before it is used in an integration release.
+Перед изменением сериализатора, парсера или формирования MQTT-топиков прочитайте [спецификацию v1](spec/lmash-v1.md). Каждое изменение протокола требует добавления или обновления тестового вектора в `vectors/`. Для интеграционного выпуска изменение должно быть реализовано и в Android-приложении, и во встраиваемой части.
 
-## Consumers
+## Использование протокола
 
-The main embedded repository and the Android repository each add this repository as a `protocol/` Git submodule. They pin a known protocol commit; production compatibility is established by updating both pointers only after their conformance checks pass.
+Основной репозиторий встраиваемой части и репозиторий Android-приложения подключают этот репозиторий как Git-сабмодуль `protocol/`. Каждый из них закрепляет конкретный коммит протокола. Обновлять оба указателя можно после успешной проверки совместимости соответствующих реализаций.

@@ -1,51 +1,51 @@
-# LMash payload v1
+# Формат сообщения LMash v1
 
-## Scope
+## Область применения
 
-This document defines the v1 application payload independently of Wi-Fi, LTE, LoRa and MQTT framing. All multi-byte fields use little-endian byte order. The payload length is exactly 54 bytes.
+Документ описывает прикладное сообщение версии 1 независимо от обрамления Wi-Fi, LTE, LoRa и MQTT. Для всех многобайтовых полей используется порядок байтов от младшего к старшему (little-endian). Длина сообщения — ровно 54 байта.
 
-## Header and identity
+## Заголовок и идентификаторы
 
-| Offset | Size | Field | Encoding |
+| Смещение | Размер, байт | Поле | Кодирование |
 |---:|---:|---|---|
-| 0 | 1 | `version` | unsigned 8-bit; v1 is `1` |
-| 1 | 1 | `messageType` | `0` TELEMETRY, `1` COMMAND |
-| 2 | 1 | `commandType` | `0` NONE, `1` CHECK_IN, `2` HOLD, `3` RETURN |
-| 3 | 1 | `flags` | unsigned 8-bit; reserved in v1 |
-| 4 | 1 | `ttl` | unsigned 8-bit forwarding limit |
-| 5 | 4 | `sequence` | unsigned 32-bit |
-| 9 | 4 | `timestamp` | unsigned 32-bit Unix time in seconds |
-| 13 | 8 | `deviceSerial` | unsigned 64-bit device serial |
-| 21 | 8 | `userId` | unsigned 64-bit user identifier |
-| 29 | 8 | `destinationId` | unsigned 64-bit receiver identifier |
+| 0 | 1 | `version` | Беззнаковое 8-битное число; для v1 — `1` |
+| 1 | 1 | `messageType` | `0` — `TELEMETRY`, `1` — `COMMAND` |
+| 2 | 1 | `commandType` | `0` — `NONE`, `1` — `CHECK_IN`, `2` — `HOLD`, `3` — `RETURN` |
+| 3 | 1 | `flags` | Беззнаковое 8-битное число; в v1 зарезервировано |
+| 4 | 1 | `ttl` | Беззнаковое 8-битное число; предельное число пересылок |
+| 5 | 4 | `sequence` | Беззнаковое 32-битное число |
+| 9 | 4 | `timestamp` | Беззнаковое 32-битное число; время Unix в секундах |
+| 13 | 8 | `deviceSerial` | Беззнаковое 64-битное число; серийный номер устройства |
+| 21 | 8 | `userId` | Беззнаковое 64-битное число; идентификатор пользователя |
+| 29 | 8 | `destinationId` | Беззнаковое 64-битное число; идентификатор получателя |
 
-The duplicate key is the pair `(deviceSerial, sequence)`. A receiver must process a repeated logical payload once, even if it arrives by more than one transport.
+Ключ дедупликации — пара `(deviceSerial, sequence)`. Получатель должен обработать повторно доставленное логическое сообщение только один раз, даже если оно пришло по нескольким каналам связи.
 
-## Telemetry fields
+## Поля телеметрии
 
-| Offset | Size | Field | Encoding |
+| Смещение | Размер, байт | Поле | Кодирование |
 |---:|---:|---|---|
-| 37 | 2 | `temperatureX100` | signed 16-bit Celsius × 100 |
-| 39 | 2 | `pulseBpm` | unsigned 16-bit beats per minute |
-| 41 | 1 | `pressureSys` | unsigned 8-bit systolic pressure |
-| 42 | 1 | `pressureDia` | unsigned 8-bit diastolic pressure |
-| 43 | 4 | `latitudeE7` | signed 32-bit degrees × 10⁷ |
-| 47 | 4 | `longitudeE7` | signed 32-bit degrees × 10⁷ |
-| 51 | 2 | `headingCdeg` | unsigned 16-bit degrees × 100 |
-| 53 | 1 | `positionQuality` | unsigned 8-bit: 0 unavailable, 1 low, 2 limited, 3 good |
+| 37 | 2 | `temperatureX100` | Знаковое 16-битное число; температура в градусах Цельсия × 100 |
+| 39 | 2 | `pulseBpm` | Беззнаковое 16-битное число; пульс в ударах в минуту |
+| 41 | 1 | `pressureSys` | Беззнаковое 8-битное число; систолическое давление |
+| 42 | 1 | `pressureDia` | Беззнаковое 8-битное число; диастолическое давление |
+| 43 | 4 | `latitudeE7` | Знаковое 32-битное число; широта в градусах × 10⁷ |
+| 47 | 4 | `longitudeE7` | Знаковое 32-битное число; долгота в градусах × 10⁷ |
+| 51 | 2 | `headingCdeg` | Беззнаковое 16-битное число; направление в градусах × 100 |
+| 53 | 1 | `positionQuality` | Беззнаковое 8-битное число: 0 — недоступно, 1 — низкое, 2 — ограниченное, 3 — хорошее качество |
 
-For a `COMMAND` payload, telemetry fields are set to zero and are not interpreted.
+В сообщении `COMMAND` поля телеметрии заполнены нулями и не интерпретируются.
 
-## MQTT topics
+## MQTT-топики
 
-Topics are generated rather than hard-coded on an edge device:
+Топики формируются по шаблону, а не задаются отдельно для каждого edge-устройства:
 
 ```text
 <network_root>/<hierarchy_path>/<message_type>/to/<destination_id>/from/<source_id>
 ```
 
-`message_type` is `telemetry` or `command`. MQTT uses QoS 0 for telemetry and QoS 1 for commands. MQTT delivery guarantees do not replace duplicate suppression by `(deviceSerial, sequence)`.
+Поле `message_type` принимает значение `telemetry` или `command`. MQTT использует QoS 0 для телеметрии и QoS 1 для команд. Гарантии доставки MQTT не заменяют дедупликацию по паре `(deviceSerial, sequence)`.
 
-## Compatibility rules
+## Правила совместимости
 
-Unknown payload versions and invalid payload lengths are rejected. A change to field order, width, unit, message type, command type or topic grammar requires a new specification version and matching conformance vectors. Additive behavior that leaves every v1 byte and topic unchanged may remain within v1.
+Сообщения с неизвестной версией или неверной длиной отклоняются. Изменение порядка, разрядности или единиц измерения полей, типа сообщения или команды либо структуры топиков требует новой версии спецификации и соответствующих тестовых векторов. Дополнительное поведение, не меняющее ни одного байта или топика v1, может оставаться в рамках v1.
