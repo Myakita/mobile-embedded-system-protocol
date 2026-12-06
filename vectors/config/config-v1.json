@@ -1,0 +1,688 @@
+[
+  {
+    "name": "apply-new-version",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3
+    },
+    "request": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "from": "000000007A831204",
+      "to": "0000000019AA0221",
+      "op": "config",
+      "version": 4,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 30
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 9,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "mesh-a"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        }
+      }
+    },
+    "reply": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "status": "APPLIED",
+      "version": 4
+    },
+    "appliedVersionAfter": 4
+  },
+  {
+    "name": "repeat-applied-version",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 4
+    },
+    "request": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "from": "000000007A831204",
+      "to": "0000000019AA0221",
+      "op": "config",
+      "version": 4,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 60
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 9,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "mesh-a"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        }
+      }
+    },
+    "reply": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "status": "APPLIED",
+      "version": 4
+    },
+    "appliedVersionAfter": 4
+  },
+  {
+    "name": "old-version",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3
+    },
+    "request": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "from": "000000007A831204",
+      "to": "0000000019AA0221",
+      "op": "config",
+      "version": 2,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 30
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 9,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "mesh-a"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        }
+      }
+    },
+    "reply": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "status": "ERROR",
+      "version": 3,
+      "error": "VERSION_CONFLICT"
+    },
+    "appliedVersionAfter": 3
+  },
+  {
+    "name": "period-below-range",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3
+    },
+    "request": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "from": "000000007A831204",
+      "to": "0000000019AA0221",
+      "op": "config",
+      "version": 4,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 4
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 9,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "mesh-a"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        }
+      }
+    },
+    "reply": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "status": "ERROR",
+      "version": 3,
+      "error": "INVALID"
+    },
+    "appliedVersionAfter": 3
+  },
+  {
+    "name": "period-above-range",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3
+    },
+    "request": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "from": "000000007A831204",
+      "to": "0000000019AA0221",
+      "op": "config",
+      "version": 4,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 301
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 9,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "mesh-a"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        }
+      }
+    },
+    "reply": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "status": "ERROR",
+      "version": 3,
+      "error": "INVALID"
+    },
+    "appliedVersionAfter": 3
+  },
+  {
+    "name": "spreading-factor-out-of-range",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3
+    },
+    "request": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "from": "000000007A831204",
+      "to": "0000000019AA0221",
+      "op": "config",
+      "version": 4,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 30
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 13,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "mesh-a"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        }
+      }
+    },
+    "reply": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "status": "ERROR",
+      "version": 3,
+      "error": "INVALID"
+    },
+    "appliedVersionAfter": 3
+  },
+  {
+    "name": "unknown-config-key",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3
+    },
+    "request": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "from": "000000007A831204",
+      "to": "0000000019AA0221",
+      "op": "config",
+      "version": 4,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 30
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 9,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "mesh-a"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        },
+        "extra": 1
+      }
+    },
+    "reply": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "status": "ERROR",
+      "version": 3,
+      "error": "INVALID"
+    },
+    "appliedVersionAfter": 3
+  },
+  {
+    "name": "sender-without-rights",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3
+    },
+    "request": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "from": "0000000000000007",
+      "to": "0000000019AA0221",
+      "op": "config",
+      "version": 4,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 30
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 9,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "mesh-a"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        }
+      }
+    },
+    "reply": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "status": "ERROR",
+      "version": 3,
+      "error": "DENIED"
+    },
+    "appliedVersionAfter": 3
+  },
+  {
+    "name": "other-device",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3
+    },
+    "request": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "from": "000000007A831204",
+      "to": "0000000000000008",
+      "op": "config",
+      "version": 4,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 30
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 9,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "mesh-a"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        }
+      }
+    },
+    "reply": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "status": "ERROR",
+      "version": 3,
+      "error": "DENIED"
+    },
+    "appliedVersionAfter": 3
+  },
+  {
+    "name": "storage-failure",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3,
+      "storageFails": true
+    },
+    "request": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "from": "000000007A831204",
+      "to": "0000000019AA0221",
+      "op": "config",
+      "version": 4,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 30
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 9,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "mesh-a"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        }
+      }
+    },
+    "reply": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "status": "ERROR",
+      "version": 3,
+      "error": "STORAGE_ERROR"
+    },
+    "appliedVersionAfter": 3
+  },
+  {
+    "name": "malformed-json",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3
+    },
+    "requestText": "{",
+    "reply": null,
+    "appliedVersionAfter": 3
+  },
+  {
+    "name": "missing-id",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3
+    },
+    "request": {
+      "from": "000000007A831204",
+      "to": "0000000019AA0221",
+      "op": "config",
+      "version": 4,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 30
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 9,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "mesh-a"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        }
+      }
+    },
+    "reply": null,
+    "appliedVersionAfter": 3
+  },
+  {
+    "name": "larger-than-1024-bytes",
+    "state": {
+      "deviceSerial": 430572065,
+      "admins": [
+        2055410180
+      ],
+      "appliedVersion": 3
+    },
+    "request": {
+      "id": "3f2b8c1e-6d4a-4b7e-9a10-5c2d7e8f9a01",
+      "from": "000000007A831204",
+      "to": "0000000019AA0221",
+      "op": "config",
+      "version": 4,
+      "config": {
+        "deviceSerial": 430572065,
+        "userId": 1001,
+        "defaultDst": 2055410180,
+        "sensors": {
+          "temp": true,
+          "pulse": true,
+          "press": true,
+          "gnss": true,
+          "imu": false,
+          "period": 30
+        },
+        "lora": {
+          "enable": true,
+          "freq": 868,
+          "sf": 9,
+          "bw": 125,
+          "txPwr": 14
+        },
+        "wifi": {
+          "enable": true,
+          "ssid": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        "lte": {
+          "enable": false,
+          "apn": ""
+        },
+        "mqtt": {
+          "broker": "ssl://10.0.2.2:8883",
+          "root": "mesh-a",
+          "path": "7F10/21A0"
+        }
+      }
+    },
+    "reply": null,
+    "appliedVersionAfter": 3
+  }
+]

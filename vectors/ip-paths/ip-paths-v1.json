@@ -1,0 +1,208 @@
+[
+  {
+    "name": "failover-to-second-path",
+    "paths": [
+      "wifi",
+      "lte"
+    ],
+    "events": [
+      [
+        "down",
+        "wifi"
+      ]
+    ],
+    "selected": [
+      "lte"
+    ]
+  },
+  {
+    "name": "no-failback-while-current-works",
+    "paths": [
+      "wifi",
+      "lte"
+    ],
+    "events": [
+      [
+        "down",
+        "wifi"
+      ],
+      [
+        "up",
+        "wifi"
+      ]
+    ],
+    "selected": [
+      "lte",
+      "lte"
+    ]
+  },
+  {
+    "name": "back-to-first-after-second-fails",
+    "paths": [
+      "wifi",
+      "lte"
+    ],
+    "events": [
+      [
+        "down",
+        "wifi"
+      ],
+      [
+        "up",
+        "wifi"
+      ],
+      [
+        "down",
+        "lte"
+      ]
+    ],
+    "selected": [
+      "lte",
+      "lte",
+      "wifi"
+    ]
+  },
+  {
+    "name": "standby-failure-keeps-current",
+    "paths": [
+      "wifi",
+      "lte"
+    ],
+    "events": [
+      [
+        "down",
+        "lte"
+      ]
+    ],
+    "selected": [
+      "wifi"
+    ]
+  },
+  {
+    "name": "all-paths-down",
+    "paths": [
+      "wifi",
+      "lte"
+    ],
+    "events": [
+      [
+        "down",
+        "wifi"
+      ],
+      [
+        "down",
+        "lte"
+      ]
+    ],
+    "selected": [
+      "lte",
+      "ALL_PATHS_DOWN"
+    ]
+  },
+  {
+    "name": "recover-on-returned-path",
+    "paths": [
+      "wifi",
+      "lte"
+    ],
+    "events": [
+      [
+        "down",
+        "wifi"
+      ],
+      [
+        "down",
+        "lte"
+      ],
+      [
+        "up",
+        "lte"
+      ]
+    ],
+    "selected": [
+      "lte",
+      "ALL_PATHS_DOWN",
+      "lte"
+    ]
+  },
+  {
+    "name": "no-failback-after-recovery",
+    "paths": [
+      "wifi",
+      "lte",
+      "sat"
+    ],
+    "events": [
+      [
+        "down",
+        "wifi"
+      ],
+      [
+        "down",
+        "lte"
+      ],
+      [
+        "down",
+        "sat"
+      ],
+      [
+        "up",
+        "sat"
+      ],
+      [
+        "up",
+        "lte"
+      ]
+    ],
+    "selected": [
+      "lte",
+      "sat",
+      "ALL_PATHS_DOWN",
+      "sat",
+      "sat"
+    ]
+  },
+  {
+    "name": "skip-failed-standby",
+    "paths": [
+      "wifi",
+      "lte",
+      "sat"
+    ],
+    "events": [
+      [
+        "down",
+        "lte"
+      ],
+      [
+        "down",
+        "wifi"
+      ]
+    ],
+    "selected": [
+      "wifi",
+      "sat"
+    ]
+  },
+  {
+    "name": "repeated-down-is-idempotent",
+    "paths": [
+      "wifi",
+      "lte"
+    ],
+    "events": [
+      [
+        "down",
+        "wifi"
+      ],
+      [
+        "down",
+        "wifi"
+      ]
+    ],
+    "selected": [
+      "lte",
+      "lte"
+    ]
+  }
+]

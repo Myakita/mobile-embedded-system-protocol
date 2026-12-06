@@ -11,7 +11,7 @@
 | 0 | 1 | `version` | Беззнаковое 8-битное число; для v1 — `1` |
 | 1 | 1 | `messageType` | `0` — `TELEMETRY`, `1` — `COMMAND` |
 | 2 | 1 | `commandType` | `0` — `NONE`, `1` — `CHECK_IN`, `2` — `HOLD`, `3` — `RETURN` |
-| 3 | 1 | `flags` | Беззнаковое 8-битное число; в v1 зарезервировано |
+| 3 | 1 | `flags` | Беззнаковое 8-битное число; бит 0x80 — CHECK_IN_RESPONSE, биты 0–6 зарезервированы |
 | 4 | 1 | `ttl` | Беззнаковое 8-битное число; предельное число пересылок |
 | 5 | 4 | `sequence` | Беззнаковое 32-битное число |
 | 9 | 4 | `timestamp` | Беззнаковое 32-битное число; время Unix в секундах |
@@ -49,3 +49,79 @@
 ## Правила совместимости
 
 Сообщения с неизвестной версией или неверной длиной отклоняются. Изменение порядка, разрядности или единиц измерения полей, типа сообщения или команды либо структуры топиков требует новой версии спецификации и соответствующих тестовых векторов. Дополнительное поведение, не меняющее ни одного байта или топика v1, может оставаться в рамках v1.
+
+## Ответ на CHECK_IN
+
+1. Бит 7 поля `flags` (`0x80`) ставит только устройство в ответе на команду `CHECK_IN`. Во всех остальных сообщениях этот бит сброшен.
+2. Биты 0–6 поля `flags` не интерпретируются.
+3. Признак не выделен новой версией: поле `flags` уже есть в сообщении, а приёмник, который бит не знает, его игнорирует. Изменение версии для этого не требуется; см. раздел «Правила совместимости» выше.
+
+## Команды вниз
+
+Топик команды: `<root>/command/to/<серийный номер устройства, 16 hex в верхнем регистре>/from/<источник, 16 hex в верхнем регистре>`. QoS 1, сообщение не retained.
+
+Правила:
+
+1. Edge подписывается на `<root>/command/to/<свой серийный номер, 16 hex в верхнем регистре>/from/+` и передаёт 54 байта команды по UART в кадре обрамления (`uart-framing-v1.md`).
+2. `CHECK_IN` (`commandType` = `1`): устройство вне очереди отправляет `TELEMETRY` с битом `0x80` в `flags` (см. раздел «Ответ на CHECK_IN»).
+3. Команда с тем же `(deviceSerial, sequence)`, что уже обработана, повторно не исполняется.
+4. Статусы команды: `CREATED` → `DISPATCHED` → `CONFIRMED` или `FAILED`. Срок — 30 с от `DISPATCHED`; без ответа за этот срок статус `FAILED`. Ответ засчитывается самой старой неподтверждённой команде `CHECK_IN` к этому устройству.
+5. Устройство срок по часам не проверяет.
+6. `commandType` со значением 0 и со значениями от 4 транспорт в v1 не проверяет.
+7. Правила из пункта 4 и пункта 3 проверяются в задачах #38 и #42; векторов на них в этой версии нет.
+
+## Номер sequence
+
+1. Источник хранит последнее выданное значение `sequence` и записывает новое значение до отправки сообщения.
+2. Первое значение — 1, каждое следующее — предыдущее + 1. Пропуски допустимы.
+3. Если сохранённое значение равно 4294967295, сообщение не отправляется: `SEQUENCE_EXHAUSTED`. Переполнения нет.
+4. Если хранилище не читается или сохранённое значение вне диапазона 0..4294967295, сообщение не отправляется и нумерация не начинается с 1: `SEQUENCE_STORE_ERROR`.
+5. Правило действует и для команд.
+
+## Классы ошибок LMash
+
+Порядок проверок приёма: длина, версия, тип. Первая сработавшая проверка определяет класс ошибки.
+
+| Класс ошибки | Условие | Что делает получатель |
+|---|---|---|
+| `BAD_LENGTH` | Длина сообщения не 54 байта | Отклоняет сообщение |
+| `UNSUPPORTED_VERSION` | `version` не равно 1 | Отклоняет сообщение |
+| `UNKNOWN_MESSAGE_TYPE` | `messageType` больше 1, включая значения от 0x80 | Отклоняет сообщение |
+| `SEQUENCE_EXHAUSTED` | Сохранённое значение `sequence` равно 4294967295 | Источник не отправляет сообщение |
+| `SEQUENCE_STORE_ERROR` | Хранилище не читается или значение вне 0..4294967295 | Источник не отправляет сообщение и не начинает нумерацию с 1 |
+
+## Векторы
+
+Корневые векторы (формат LMash: `name`, `payloadSize`, `wireHex`, `fields`):
+
+| Файл | Ключ | Значение |
+|---|---|---|
+| `protocol/vectors/command-check-in-v1.json` | `name` | `command-check-in-v1` |
+| `protocol/vectors/command-check-in-v1.json` | `payloadSize` | 54 |
+| `protocol/vectors/command-check-in-v1.json` | `fields.messageType`, `fields.commandType`, `fields.flags`, `fields.sequence` | `COMMAND`, `CHECK_IN`, 0, 103 |
+| `protocol/vectors/command-check-in-v1.json` | `wireHex` | hex-строка 54 байт из файла |
+| `protocol/vectors/telemetry-check-in-response-v1.json` | `name` | `telemetry-check-in-response-v1` |
+| `protocol/vectors/telemetry-check-in-response-v1.json` | `payloadSize` | 54 |
+| `protocol/vectors/telemetry-check-in-response-v1.json` | `fields.messageType`, `fields.commandType`, `fields.flags`, `fields.sequence` | `TELEMETRY`, `NONE`, 128, 472 |
+| `protocol/vectors/telemetry-check-in-response-v1.json` | `wireHex` | hex-строка 54 байт из файла |
+
+Векторы ошибок (`protocol/vectors/lmash-errors/`, ключи `name`, `wireHex`, `error`):
+
+| Файл | `name` | `error` |
+|---|---|---|
+| `unsupported-version.json` | `unsupported-version` | `UNSUPPORTED_VERSION` |
+| `unknown-message-type.json` | `unknown-message-type` | `UNKNOWN_MESSAGE_TYPE` |
+| `unknown-message-type-high.json` | `unknown-message-type-high` | `UNKNOWN_MESSAGE_TYPE` |
+| `bad-length-53.json` | `bad-length-53` | `BAD_LENGTH` |
+| `bad-length-55.json` | `bad-length-55` | `BAD_LENGTH` |
+
+Векторы номера sequence (`protocol/vectors/sequence/sequence-v1.json`, массив случаев; ключи `name`, `stored`, `next` или `error`):
+
+| `name` | `stored` | `next` | `error` |
+|---|---|---|---|
+| `first-start` | null | 1 | — |
+| `after-restart` | 471 | 472 | — |
+| `last-value` | 4294967294 | 4294967295 | — |
+| `exhausted` | 4294967295 | — | `SEQUENCE_EXHAUSTED` |
+| `corrupt-store` | `"garbage"` | — | `SEQUENCE_STORE_ERROR` |
+| `negative-store` | -1 | — | `SEQUENCE_STORE_ERROR` |

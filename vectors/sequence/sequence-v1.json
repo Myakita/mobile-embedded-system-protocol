@@ -1,0 +1,32 @@
+[
+  {
+    "name": "first-start",
+    "stored": null,
+    "next": 1
+  },
+  {
+    "name": "after-restart",
+    "stored": 471,
+    "next": 472
+  },
+  {
+    "name": "last-value",
+    "stored": 4294967294,
+    "next": 4294967295
+  },
+  {
+    "name": "exhausted",
+    "stored": 4294967295,
+    "error": "SEQUENCE_EXHAUSTED"
+  },
+  {
+    "name": "corrupt-store",
+    "stored": "garbage",
+    "error": "SEQUENCE_STORE_ERROR"
+  },
+  {
+    "name": "negative-store",
+    "stored": -1,
+    "error": "SEQUENCE_STORE_ERROR"
+  }
+]
