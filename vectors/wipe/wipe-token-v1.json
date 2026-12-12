@@ -1,0 +1,8 @@
+{
+  "name": "wipe-token-v1",
+  "commanderWipeKeyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "serial": 2055410180,
+  "info": "HMAC-SHA256(commanderWipeKey, 'MES-WIPE-v1' || serial uint64 LE); tokenHex = first 8 HMAC bytes, token = uint64 LE of them",
+  "tokenHex": "2fa4895e91c50499",
+  "token": 11026155015856825391
+}
